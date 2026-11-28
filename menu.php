@@ -819,7 +819,7 @@
                             <span class="price">$269</span>
                         </div>
                         <div class="menu-info">
-                            <h3>PIZZA PHILADELPHIA 1</h3>
+                            <h3>PIZZA PHILADELPHIA 1 INGREDIENTE</h3>
                             <p>(190g) De queso Philadelphia, queso mozzarella, bañada en nuestra salsa de tomate. Orilla rellena por $80.</p>
                         </div>
                     </div>
@@ -830,7 +830,7 @@
                             <span class="price">$289</span>
                         </div>
                         <div class="menu-info">
-                            <h3>PIZZA PHILADELPHIA 2</h3>
+                            <h3>PIZZA PHILADELPHIA 2 INGREDIENTES</h3>
                             <p>(190g) De queso Philadelphia, queso mozzarella, bañada en nuestra salsa de tomate. Orilla rellena por $80.</p>
                         </div>
                     </div>
