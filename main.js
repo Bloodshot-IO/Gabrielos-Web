@@ -251,8 +251,8 @@ document.addEventListener('DOMContentLoaded', () => {
                             </div>
                         </div>
                         <div class="hero-images-right">
-                            <div class="hero-img-col"><img src="reviews_img/${imgBaseName}_a.jpg" alt="Review img 1" onerror="this.src='https://via.placeholder.com/400x600/000/fff?text=Foto+1'"></div>
-                            <div class="hero-img-col"><img src="reviews_img/${imgBaseName}_b.jpg" alt="Review img 2" onerror="this.src='https://via.placeholder.com/400x600/111/fff?text=Foto+2'"></div>
+                            <div class="hero-img-col"><img src="reviews_img/${imgBaseName}_a.jpg" alt="Foto de la experiencia de ${review.name}" decoding="async" onerror="this.onerror=null; this.parentElement.remove();"></div>
+                            <div class="hero-img-col"><img src="reviews_img/${imgBaseName}_b.jpg" alt="Foto de la experiencia de ${review.name}" decoding="async" onerror="this.onerror=null; this.parentElement.remove();"></div>
                         </div>
                     </div>
                 `;
@@ -260,12 +260,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             } else {
                 // Renderizar Tarjeta Vertical (Masonry)
-                const extraClass = review.text.length < 60 ? 'spacer-l' : (review.text.length < 100 ? 'spacer-m' : '');
-                
+                // Fotos fuera de pantalla: loading lazy. Si una no existe, se quita
+                // el contenedor (antes apuntaba a via.placeholder.com, servicio caído).
                 const cardHtml = `
-                    <div class="social-card fade-in-up ${extraClass}">
+                    <div class="social-card fade-in-up">
                         <div class="card-image">
-                            <img src="reviews_img/${imgBaseName}.jpg" alt="Experiencia ${review.name}" onerror="this.src='https://via.placeholder.com/800x600/222/fff?text=Foto+${review.name}'">
+                            <img src="reviews_img/${imgBaseName}.jpg" alt="Experiencia ${review.name}" loading="lazy" decoding="async" onerror="this.onerror=null; this.parentElement.remove();">
                         </div>
                         <div class="card-content">
                             <div class="user-header">
