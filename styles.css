@@ -112,11 +112,6 @@ img { width: 100%; display: block; }
 .section-padding { padding: 80px 0; }
 .text-center     { text-align: center; }
 
-/* Espaciadores verticales (usados en tarjetas de experiencias) */
-.spacer-s { margin-bottom: 10px; }
-.spacer-m { margin-bottom: 30px; }
-.spacer-l { margin-bottom: 50px; }
-
 
 /* ==========================================================================
    4. BOTONES
@@ -136,7 +131,7 @@ img { width: 100%; display: block; }
 .btn-primary       { background-color: var(--accent-color); color: var(--bg-color); }
 .btn-primary:hover { background-color: var(--accent-hover); }
 
-.btn-outline       { border-color: var(--white); color: var(--white); margin-left: 10px; }
+.btn-outline       { border-color: var(--white); color: var(--white); }
 .btn-outline:hover { background-color: var(--white); color: var(--bg-color); }
 
 .btn-block { width: 100%; text-align: center; }
@@ -285,11 +280,15 @@ img { width: 100%; display: block; }
 /* ==========================================================================
    7. HERO SECTION (PÁGINA DE INICIO)
    - Ocupa 80vh con imagen de fondo y overlay oscuro
-   - Contenido centrado vertical y horizontalmente
+   - padding-top: var(--header-offset) → el contenido se centra en el área
+     visible debajo de la barra de anuncios + navbar (antes quedaba tapado)
+   - min-height en vez de height: si el texto no cabe, la sección crece
    ========================================================================== */
 
 .hero {
-    height: 80vh;
+    min-height: 80vh;
+    min-height: 80svh;
+    padding-top: var(--header-offset);
     background: url('imgmain/img\ hero.jpg') no-repeat center center/cover;
     position: relative;
     display: flex;
@@ -306,7 +305,7 @@ img { width: 100%; display: block; }
 }
 
 .hero-content    { position: relative; z-index: 1; max-width: 800px; padding: 0 20px; }
-.hero-content h1 { font-size: 4rem; margin-bottom: 20px; }
+.hero-content h1 { font-size: 4rem; line-height: 1.15; margin-bottom: 20px; }
 .hero-content p  { font-size: 1.2rem; margin-bottom: 30px; color: #ddd; }
 
 
@@ -349,6 +348,23 @@ img { width: 100%; display: block; }
 .feature-list    { margin-top: 20px; }
 .feature-list li { margin-bottom: 10px; font-size: 1.1rem; }
 .feature-list i  { color: var(--accent-color); margin-right: 10px; width: 25px; }
+
+/* Columna de texto (promos del inicio, eventos) */
+.text-column p          { margin-bottom: 16px; }
+.text-column p:last-child { margin-bottom: 0; }
+.text-column .btn       { margin-top: 8px; }
+
+/* Subtítulo de promoción (inicio) */
+.promo-subtitle { display: block; margin-bottom: 16px; color: #ccc; font-size: 1rem; line-height: 1.5; letter-spacing: 0.3px; }
+
+/* Póster de promoción (cumpleaños 9:16, cerveza 4:5):
+   se limita la altura sin recortar (el póster lleva texto) */
+.image-column .promo-rect-img { width: auto; max-width: 100%; max-height: 600px; margin: 0 auto; }
+
+/* Caja de política de reservas (contacto / eventos) */
+.reservation-box-dark        { background-color: #0a0a0a; border-left: 3px solid var(--accent-color); border-radius: 4px; padding: 14px 16px; margin: 4px 0 20px; }
+.reservation-box-dark strong { display: block; color: var(--white); margin-bottom: 6px; }
+.reservation-box-dark i      { color: var(--accent-color); margin-right: 6px; }
 
 /* Columna de imagen con efecto grayscale */
 .image-column img       { border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); filter: grayscale(20%); transition: var(--transition); }
@@ -747,12 +763,17 @@ img { width: 100%; display: block; }
 .contact-header { background-image: url('imgmain/cont.jpeg'); }
 
 /* Grid de cajas de contacto (teléfono, email, dirección) */
-.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: center; }
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px; text-align: center; }
 
 .contact-box       { background-color: var(--bg-light); padding: 40px 20px; border-radius: 8px; border: 1px solid #222; transition: var(--transition); }
 .contact-box:hover { border-color: var(--accent-color); transform: translateY(-5px); }
 .contact-box h3    { margin-bottom: 15px; font-size: 1.3rem; color: var(--white); }
 .contact-box p     { color: #ccc; margin-bottom: 5px; }
+
+/* Teléfono, WhatsApp y dirección tocables */
+.contact-link       { color: inherit; text-decoration: underline; text-decoration-color: rgba(213, 153, 69, 0.5); text-underline-offset: 3px; }
+.contact-link:hover { color: var(--accent-color); }
+a.contact-link p    { color: inherit; }
 
 /* Ícono circular dentro de las cajas */
 .icon-circle                      { width: 70px; height: 70px; border: 2px solid var(--accent-color); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--accent-color); font-size: 1.5rem; transition: var(--transition); }
@@ -936,6 +957,8 @@ img { width: 100%; display: block; }
     padding: 0 20px;
 }
 
+.gallery-hint { color: #888; margin-top: 10px; }
+
 .gallery-reel {
     display: flex;
     gap: 15px;
@@ -1085,8 +1108,8 @@ img { width: 100%; display: block; }
 
 footer { background-color: #111; padding: 40px 0; text-align: center; border-top: 1px solid #222; }
 
-.social-icons         { margin-bottom: 20px; }
-.social-icons a       { font-size: 1.2rem; margin: 0 10px; color: var(--white); transition: var(--transition); }
+.social-icons         { margin-bottom: 12px; display: flex; justify-content: center; gap: 8px; }
+.social-icons a       { font-size: 1.2rem; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; color: var(--white); transition: var(--transition); }
 .social-icons a:hover { color: var(--accent-color); }
 .footer-content p     { font-size: 0.9rem; color: #666; }
 
@@ -1139,7 +1162,8 @@ footer { background-color: #111; padding: 40px 0; text-align: center; border-top
 @media (max-width: 768px) {
 
     /* --- Hero (Inicio) --- */
-    .hero-content h1 { font-size: 2rem; }
+    .hero-content h1 { font-size: 1.6rem; }
+    .hero-content    { padding: 24px 20px; }
 
     /* --- Headers internos (Menú, Contacto, etc.) ---
        margin-top sigue siendo var(--header-offset) (definido arriba).
@@ -1150,24 +1174,41 @@ footer { background-color: #111; padding: 40px 0; text-align: center; border-top
     .header-content p  { line-height: 1.45; }
 
     /* --- Layouts --- */
-    .grid-2        { grid-template-columns: 1fr; }
-    .section-title { font-size: 2rem; }
+    .grid-2               { grid-template-columns: 1fr; gap: 28px; }
+    .section-title        { font-size: 2rem; line-height: 1.2; }
+    .section-title-center { font-size: 2rem; line-height: 1.2; margin-bottom: 20px; }
+
+    /* --- Promos del inicio y eventos --- */
+    .image-column .promo-rect-img { max-height: 480px; }
+    .text-column .btn             { display: block; width: 100%; text-align: center; }
+
+    /* --- Contacto --- */
+    .contact-grid      { gap: 16px; }
+    .contact-box       { padding: 24px 16px; }
+    .contact-box h3    { font-size: 1.15rem; margin-bottom: 8px; }
+    .icon-circle       { width: 52px; height: 52px; font-size: 1.2rem; margin-bottom: 12px; }
+    .map-section iframe { display: block; height: 280px; }
 
     /* --- Historia --- */
     .history-banner { max-height: 250px; }
 
     /* --- Reseñas CTA --- */
-    .review-container { padding: 40px 20px; }
+    .review-container { padding: 32px 20px; }
+    .review-subtitle  { font-size: 1.05rem; margin-bottom: 24px; }
     .review-btn       { width: 100%; padding: 15px 20px; font-size: 1rem; }
 
     /* --- Galería Reel --- */
+    .gallery-section       { padding: 40px 0; }
+    .gallery-title-wrapper { margin-bottom: 8px; }
+    .gallery-title-wrapper .section-title-center { margin-bottom: 0; }
+    .gallery-hint          { margin-top: 8px; font-size: 0.9rem; }
     .reel-item {
         flex: 0 0 70vw;       /* Muestra parte del siguiente item */
-        height: 350px;
+        height: 300px;
     }
     .gallery-reel {
-        gap: 15px;
-        padding-left: 20px;   /* Espacio inicial para no pegar al borde */
+        gap: 12px;
+        padding: 12px 0 12px 20px;   /* Espacio inicial para no pegar al borde */
     }
 }
 
@@ -1180,6 +1221,25 @@ footer { background-color: #111; padding: 40px 0; text-align: center; border-top
 
     /* Masonry: de 2 a 1 columna */
     .masonry-grid { column-count: 1; }
+
+    /* Experiencias: una columna → fotos 4:3 recortadas (antes alto natural,
+       hasta ~530px) y tarjeta compacta */
+    .social-card    { margin-bottom: 16px; }
+    .card-image img { aspect-ratio: 4 / 3; object-fit: cover; }
+    .card-content   { padding: 16px; }
+    .user-header    { margin-bottom: 10px; }
+    .review-text    { margin-bottom: 10px; }
+    .rating-stars   { margin-bottom: 12px; padding-bottom: 10px; }
+
+    /* Reseña destacada */
+    .hero-card                      { margin-bottom: 24px; min-height: 0; }
+    .hero-images-right              { height: 220px; }
+    .hero-content-left .review-text { margin: 12px 0; }
+}
+
+/* Menú en desktop: el header no tiene foto, solo texto → sin 50vh vacíos */
+@media (min-width: 769px) {
+    .menu-page-header { height: auto; padding: 56px 0 40px; }
 }
 
 

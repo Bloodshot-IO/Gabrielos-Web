@@ -17,7 +17,7 @@
     <section class="gallery-section">
         <div class="gallery-title-wrapper fade-in-up">
             <h2 class="section-title-center">GALERÍA <span class="text-gold">VISUAL</span></h2>
-            <p style="color:#888; margin-top:10px;">Desliza para ver más</p>
+            <p class="gallery-hint">Desliza para ver más</p>
         </div>
 
         <div class="gallery-reel fade-in-right">
@@ -77,8 +77,8 @@
 
         </div>
     </section>
-    </section>
-    <section class="section-padding bg-dark-grey">
+
+    <section class="section-padding bg-black">
         <div class="container grid-2">
             
             <div class="image-column fade-in-left">

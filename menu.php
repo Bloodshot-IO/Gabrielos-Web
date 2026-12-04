@@ -3,7 +3,7 @@
     include 'includes/header.php'; 
 ?>
 
-    <header class="page-header">
+    <header class="page-header menu-page-header">
         <div class="overlay"></div>
         <div class="header-content fade-in-up">
             <h1>NUESTRO <span class="text-gold">MENÚ</span></h1>
