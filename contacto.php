@@ -11,6 +11,33 @@
         </div>
     </header>
 
+    <section class="section-padding bg-dark-grey" id="eventos">
+        <div class="container grid-2">
+
+            <div class="text-column fade-in-left">
+                <h2 class="section-title">CELEBRA TUS <span class="text-gold">EVENTOS</span></h2>
+
+                <p>Haz de tus fechas especiales un momento inolvidable. Nuestro espacio es el escenario ideal para reuniones, cumpleaños, posadas y reuniones corporativas. Ofrecemos un ambiente cálido, privacidad y la mejor pizza artesanal.</p>
+
+                <div class="reservation-box-dark">
+                    <strong><i class="fas fa-calendar-check"></i> Política de Reservas</strong>
+                    <p style="margin:0; font-size: 0.95rem; color: #ccc;">
+                        Las reservaciones se gestionan exclusivamente para <b>grupos de 30 a 50 personas</b>. Si tu grupo es menor, acude directamente y te asignaremos mesa por orden de llegada.
+                    </p>
+                </div>
+
+                <a href="https://wa.me/528123878321" target="_blank" class="btn btn-outline" rel="noopener">RESERVAR EVENTO</a>
+            </div>
+
+            <div class="image-column fade-in-right">
+                <div class="event-img-wrapper">
+                    <img loading="lazy" src="imgmain/reserva.jpeg" alt="Evento privado en Gabrielos Pizza" class="event-img-offset">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
     <section class="section-padding bg-black">
         <div class="container">
             <div class="contact-grid fade-in-up">
@@ -20,8 +47,10 @@
                         <i class="fas fa-map-marker-alt"></i>
                     </div>
                     <h3>UBICACIÓN</h3>
-                    <p>Av. Los Pinos, Joyas de Anahuac</p>
-                    <p>Cdad. Gral. Escobedo, N.L.</p>
+                    <a class="contact-link" href="https://www.google.com/maps/search/?api=1&amp;query=Gabrielo%27s%20pizzeria%20Escobedo%20N.L." target="_blank" rel="noopener">
+                        <p>Av. Los Pinos, Joyas de Anahuac</p>
+                        <p>Cdad. Gral. Escobedo, N.L.</p>
+                    </a>
                 </div>
 
                 <div class="contact-box">
@@ -29,8 +58,8 @@
                         <i class="fas fa-phone-alt"></i>
                     </div>
                     <h3>RESERVAS & PEDIDOS</h3>
-                    <p>+52 81 2387 8321</p>
-                    <p class="small-text">Disponible también en WhatsApp</p>
+                    <p><a class="contact-link" href="tel:+528123878321">+52 81 2387 8321</a></p>
+                    <p class="small-text"><a class="contact-link" href="https://wa.me/528123878321" target="_blank" rel="noopener">Disponible también en WhatsApp</a></p>
                 </div>
 
                 <div class="contact-box">
@@ -55,6 +84,7 @@
 <section class="map-section">
         <iframe 
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3592.949542910508!2d-100.31493432387069!3d25.772230108168593!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86629386e4424005%3A0xcb95e2c7d5e6bbff!2sGabrielo's%20pizzeria!5e0!3m2!1ses-419!2smx!4v1767553243791!5m2!1ses-419!2smx" 
+            title="Mapa de ubicación de Gabrielo's Pizza"
             width="100%" 
             height="450" 
             style="border:0;" 
@@ -73,33 +103,6 @@
                     <i class="fab fa-google"></i> DEJAR RESEÑA EN GOOGLE
                 </a>
             </div>
-        </div>
-    </section>
-
-    <section class="section-padding bg-black" id="eventos">
-        <div class="container grid-2">
-
-            <div class="text-column fade-in-left">
-                <h2 class="section-title">CELEBRA TUS <span class="text-gold">EVENTOS</span></h2>
-
-                <p>Haz de tus fechas especiales un momento inolvidable. Nuestro espacio es el escenario ideal para reuniones, cumpleaños, posadas y reuniones corporativas. Ofrecemos un ambiente cálido, privacidad y la mejor pizza artesanal.</p>
-
-                <div class="reservation-box-dark">
-                    <strong><i class="fas fa-calendar-check"></i> Política de Reservas</strong>
-                    <p style="margin:0; font-size: 0.95rem; color: #ccc;">
-                        Las reservaciones se gestionan exclusivamente para <b>grupos de 30 a 50 personas</b>. Si tu grupo es menor, acude directamente y te asignaremos mesa por orden de llegada.
-                    </p>
-                </div>
-
-                <a href="https://wa.me/528123878321" target="_blank" class="btn btn-outline">RESERVAR EVENTO</a>
-            </div>
-
-            <div class="image-column fade-in-right">
-                <div class="event-img-wrapper">
-                    <img loading="lazy" src="imgmain/reserva.jpeg" alt="Evento privado en Gabrielos Pizza" class="event-img-offset">
-                </div>
-            </div>
-
         </div>
     </section>
 
