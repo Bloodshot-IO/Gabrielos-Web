@@ -48,6 +48,29 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         };
 
+        // Al elegir categoría:
+        // 1) centra el botón activo dentro de la barra (scroll horizontal en móvil)
+        // 2) si el usuario ya está dentro del listado, lo lleva al inicio de la
+        //    nueva categoría, justo debajo de la barra sticky de filtros
+        const filtersBar = document.querySelector('.menu-filters');
+        const menuGrid = document.querySelector('.menu-grid');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+        const revealCategory = (btn) => {
+            if (filtersBar && filtersBar.scrollWidth > filtersBar.clientWidth) {
+                const left = btn.offsetLeft - (filtersBar.clientWidth - btn.offsetWidth) / 2;
+                filtersBar.scrollTo({ left: Math.max(0, left), behavior: scrollBehavior });
+            }
+            if (filtersBar && menuGrid) {
+                const barBottom = filtersBar.getBoundingClientRect().bottom;
+                const gridTop = menuGrid.getBoundingClientRect().top;
+                if (gridTop < barBottom) {
+                    window.scrollBy({ top: gridTop - barBottom - 12, behavior: scrollBehavior });
+                }
+            }
+        };
+
         // Ejecutar filtro inicial al cargar la página
         const activeBtn = document.querySelector('.filter-btn.active');
         if(activeBtn) {
@@ -63,7 +86,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const filterValue = btn.getAttribute('data-filter');
                 applyFilter(filterValue);
-                
+                revealCategory(btn);
+
                 // Mostrar/ocultar bloque de salsas para Wings & Boneless
                 const wingsBlock = document.getElementById('wings-salsas-block');
                 if(wingsBlock) {
@@ -77,6 +101,34 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             });
         });
+    }
+
+    // --- 3b. CTA FLOTANTE DE RESEÑAS: se oculta al bajar, reaparece al subir ---
+    const reviewsCta = document.querySelector('.reviews-cta');
+    if (reviewsCta) {
+        let lastY = window.scrollY;
+        let ticking = false;
+
+        const updateCta = () => {
+            const y = window.scrollY;
+            const doc = document.documentElement;
+            const nearBottom = window.innerHeight + y >= doc.scrollHeight - 80;
+
+            if (nearBottom || y < 120) {
+                reviewsCta.classList.remove('is-hidden');
+            } else if (Math.abs(y - lastY) > 6) {
+                reviewsCta.classList.toggle('is-hidden', y > lastY);
+            }
+            if (Math.abs(y - lastY) > 6) lastY = y;
+            ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateCta);
+            }
+        }, { passive: true });
     }
 
     // --- 4. FORMULARIO CONTACTO ---

@@ -46,6 +46,20 @@
     --font-head: 'Oswald', sans-serif;
     --font-body: 'Roboto', sans-serif;
     --transition: all 0.3s ease;
+
+    /* Alturas de los elementos fijos (móvil primero).
+       --header-offset = espacio que ocupan barra de anuncios + navbar;
+       lo usan .page-header (margin-top) y los filtros del menú (sticky top). */
+    --ann-h: 30px;
+    --nav-h: 80px;
+    --header-offset: calc(var(--ann-h) + var(--nav-h));
+}
+
+@media (min-width: 769px) {
+    :root {
+        --ann-h: 35px;
+        --nav-h: 76px;
+    }
 }
 
 * {
@@ -54,7 +68,10 @@
     box-sizing: border-box;
 }
 
-/* Previene scroll horizontal en móviles reales */
+/* Previene scroll horizontal en móviles reales.
+   html: hidden se propaga al viewport.
+   body: clip (no hidden) para no convertir al body en contenedor de scroll,
+   lo que rompería position: sticky (filtros del menú). */
 html {
     overflow-x: hidden;
 }
@@ -64,7 +81,7 @@ body {
     color: var(--text-color);
     font-family: var(--font-body);
     line-height: 1.6;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 
@@ -132,7 +149,7 @@ img { width: 100%; display: block; }
 /* ==========================================================================
    5. BARRA DE ANUNCIOS (MARQUEE)
    - Fija en la parte superior del viewport (z-index: 2000)
-   - Altura: 35px — la navbar se posiciona justo debajo (top: 35px)
+   - Altura: var(--ann-h) — 30px móvil / 35px desktop
    ========================================================================== */
 
 .announcement-bar {
@@ -140,7 +157,7 @@ img { width: 100%; display: block; }
     top: 0;
     left: 0;
     width: 100%;
-    height: 35px;
+    height: var(--ann-h);
     background-color: var(--accent-color);
     color: #000;
     z-index: 2000;
@@ -152,7 +169,11 @@ img { width: 100%; display: block; }
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    font-size: 0.9rem;
+    font-size: 0.78rem;
+}
+
+@media (min-width: 769px) {
+    .announcement-bar { font-size: 0.9rem; }
 }
 
 .marquee-track {
@@ -193,35 +214,72 @@ img { width: 100%; display: block; }
 
 
 /* ==========================================================================
-   6. NAVEGACIÓN (NAVBAR + HAMBURGUESA)
-   - Fija debajo de la barra de anuncios (top: 35px, z-index: 1000)
-   - En móvil: el menú hamburguesa despliega .nav-links a pantalla completa
+   6. NAVEGACIÓN (NAVBAR)
+   - Fija debajo de la barra de anuncios (top: var(--ann-h), z-index: 1000)
+   - Altura fija var(--nav-h): el contenido de la página se desplaza con
+     --header-offset, así que no hay números mágicos de margin-top.
+   - Móvil: logo arriba + fila de 4 links tipo pestaña (44px de alto táctil)
+   - Desktop (min-width: 769px): logo a la izquierda, links a la derecha
+   - Página actual: .active + aria-current (lo pone includes/header.php)
    ========================================================================== */
 
 .navbar {
     position: fixed;
-    top: 35px;
+    top: var(--ann-h);
+    left: 0;
     width: 100%;
-    background-color: rgba(0, 0, 0, 0.95);
-    padding: 20px 0;
+    height: var(--nav-h);
+    background-color: #000;
     z-index: 1000;
     border-bottom: 1px solid #222;
 }
 
-.nav-container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 20px; }
+.navbar .container { padding: 0 12px; }
+
+.nav-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+}
 
 /* Logo */
-.logo a    { font-family: var(--font-head); font-size: 1.5rem; color: var(--white); font-weight: 700; }
+.logo      { text-align: center; line-height: 1; }
+.logo a    { font-family: var(--font-head); font-size: 1.3rem; line-height: 1.25; color: var(--white); font-weight: 700; display: inline-block; }
 .logo span { color: var(--accent-color); }
 
 /* Links de navegación — siempre visibles (sin menú hamburguesa) */
-.nav-links   { display: flex; flex-wrap: wrap; gap: 15px 30px; }
-.nav-links a { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; transition: var(--transition); }
+.nav-links    { display: flex; justify-content: space-between; gap: 4px; }
+.nav-links li { flex: 1 1 auto; display: flex; }
+.nav-links a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 4px;
+    text-align: center;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition: var(--transition);
+}
 .nav-links a:hover,
 .nav-links a.active { color: var(--accent-color); }
+.nav-links a.active { box-shadow: inset 0 -2px 0 var(--accent-color); }
 
-/* Ícono hamburguesa — ya no se usa, la navegación es siempre visible */
-.hamburger { display: none !important; }
+@media (min-width: 769px) {
+    .navbar .container { padding: 0 20px; }
+    .nav-container     { flex-direction: row; justify-content: space-between; align-items: center; }
+    .logo a            { font-size: 1.5rem; }
+    .nav-links         { gap: 30px; }
+    .nav-links li      { flex: 0 0 auto; }
+    .nav-links a       { padding: 0; font-size: 0.9rem; letter-spacing: 0; }
+}
 
 
 /* ==========================================================================
@@ -254,9 +312,9 @@ img { width: 100%; display: block; }
 
 /* ==========================================================================
    8. HEADERS INTERNOS (MENÚ, CONTACTO, EXPERIENCIAS)
-   - margin-top: 130px compensa los elementos fijos:
-     barra de anuncios (35px) + navbar (~60px) + espacio extra
-   - Se ajusta a 105px en móvil (ver sección responsive)
+   - margin-top: var(--header-offset) compensa exactamente los elementos
+     fijos (barra de anuncios + navbar), en móvil y desktop
+   - En móvil la altura la define el contenido (ver sección responsive)
    ========================================================================== */
 
 .page-header {
@@ -269,10 +327,10 @@ img { width: 100%; display: block; }
     align-items: center;
     justify-content: center;
     text-align: center;
-    margin-top: 130px;
+    margin-top: var(--header-offset);
 }
 
-.header-content    { position: relative; z-index: 1; }
+.header-content    { position: relative; z-index: 1; padding: 0 20px; }
 .header-content h1 { font-size: 3.5rem; }
 
 
@@ -338,43 +396,108 @@ img { width: 100%; display: block; }
    12. MENÚ Y FILTROS
    ========================================================================== */
 
-/* Botones de filtro de categorías */
-.menu-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 50px; margin-top: 20px; }
+/* Sección del menú: menos aire arriba en móvil (el header ya separa) */
+.menu-section.section-padding { padding-top: 24px; }
+
+/* Barra de filtros de categorías
+   - Móvil: UNA fila con scroll horizontal, fija (sticky) bajo la navbar.
+     Sangra a todo el ancho (margin negativo = padding del .container).
+     El degradado a la derecha (mask) indica que hay más categorías.
+   - Desktop: botones en varias filas centradas, también sticky. */
+.menu-filters {
+    position: sticky;
+    top: var(--header-offset);
+    z-index: 900;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: 0 -20px 16px;
+    padding: 10px 28px 10px 20px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 20px;
+    scrollbar-width: none;
+    background-color: #000;
+    border-bottom: 1px solid #222;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 28px), transparent 100%);
+}
+.menu-filters::-webkit-scrollbar { display: none; }
 
 .filter-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
     background: transparent;
     border: 2px solid var(--accent-color);
     color: var(--white);
-    padding: 10px 25px;
+    padding: 0 16px;
     font-family: var(--font-head);
-    font-size: 1rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
     text-transform: uppercase;
     cursor: pointer;
     transition: var(--transition);
 }
-.filter-btn:hover,
 .filter-btn.active { background-color: var(--accent-color); color: var(--bg-color); }
 
-/* Grid de platillos */
-.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+/* Grid de platillos — min() evita que la tarjeta desborde en pantallas de 320px */
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 
 /* Tarjeta de platillo */
-.menu-item       { background-color: var(--bg-light); border-radius: 8px; overflow: hidden; transition: var(--transition); box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: fadeIn 0.5s ease; }
-.menu-item:hover  { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-.menu-item.hide   { display: none; }
+.menu-item      { background-color: var(--bg-light); border-radius: 8px; overflow: hidden; transition: var(--transition); box-shadow: 0 5px 15px rgba(0,0,0,0.2); animation: fadeIn 0.5s ease; }
+.menu-item.hide { display: none; }
 
-/* Imagen del platillo */
-.menu-img                    { position: relative; height: 250px; overflow: hidden; }
-.menu-img img                { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.menu-item:hover .menu-img img { transform: scale(1.1); }
+/* Imagen del platillo — 16:9 en móvil (las fotos son horizontales) */
+.menu-img     { position: relative; aspect-ratio: 16 / 9; overflow: hidden; }
+.menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
 
 /* Etiqueta de precio */
-.price { position: absolute; bottom: 15px; right: 15px; background-color: var(--accent-color); color: #000; padding: 5px 15px; font-family: var(--font-head); font-weight: 700; font-size: 1.2rem; border-radius: 4px; }
+.price { position: absolute; bottom: 10px; right: 10px; background-color: var(--accent-color); color: #000; padding: 4px 12px; font-family: var(--font-head); font-weight: 700; font-size: 1.1rem; border-radius: 4px; }
 
 /* Info del platillo */
-.menu-info    { padding: 25px; text-align: center; }
-.menu-info h3 { color: var(--accent-color); margin-bottom: 10px; font-size: 1.4rem; }
-.menu-info p  { font-size: 0.95rem; color: #999; }
+.menu-info         { padding: 14px 16px 16px; text-align: center; }
+.menu-info h3      { color: var(--accent-color); margin-bottom: 4px; font-size: 1.2rem; line-height: 1.25; }
+.menu-info p       { font-size: 0.9rem; line-height: 1.45; color: #999; }
+.menu-info p:empty { display: none; }
+
+/* Hover solo en dispositivos con puntero (evita estados "pegados" al tocar) */
+@media (hover: hover) {
+    .filter-btn:hover                { background-color: var(--accent-color); color: var(--bg-color); }
+    .menu-item:hover                 { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    .menu-item:hover .menu-img img   { transform: scale(1.1); }
+}
+
+/* Tablet: la tira sigue siendo deslizable (táctil), con más aire */
+@media (min-width: 769px) {
+    .menu-filters { margin-bottom: 32px; }
+}
+
+/* Desktop con puntero: botones en filas centradas (sin scroll horizontal) */
+@media (min-width: 1025px) {
+    .menu-filters {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 0 0 40px;
+        padding: 12px 0;
+        overflow-x: visible;
+        -webkit-mask-image: none;
+                mask-image: none;
+    }
+    .filter-btn { min-height: 0; padding: 8px 20px; font-size: 0.95rem; }
+}
+
+@media (min-width: 769px) {
+    .menu-section.section-padding { padding-top: 80px; }
+
+    .menu-grid    { gap: 40px; }
+    .menu-img     { aspect-ratio: auto; height: 250px; }
+    .price        { bottom: 15px; right: 15px; padding: 5px 15px; font-size: 1.2rem; }
+    .menu-info    { padding: 25px; }
+    .menu-info h3 { margin-bottom: 10px; font-size: 1.4rem; }
+    .menu-info p  { font-size: 0.95rem; }
+}
 
 /* Etiqueta tipo de vino */
 .vino-tipo {
@@ -400,10 +523,10 @@ img { width: 100%; display: block; }
 
 .cerveza-header {
     background: linear-gradient(135deg, #1a1403 0%, #2a1f06 50%, #1a1403 100%);
-    padding: 22px 24px;
+    padding: 16px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     border-bottom: 2px solid var(--accent-color);
 }
 
@@ -430,7 +553,8 @@ img { width: 100%; display: block; }
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 14px 24px;
+    gap: 12px;
+    padding: 12px 16px;
     border-bottom: 1px solid rgba(255,255,255,0.06);
     transition: background-color 0.25s ease;
 }
@@ -487,7 +611,8 @@ img { width: 100%; display: block; }
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 24px;
+    gap: 12px;
+    padding: 14px 16px;
     border-bottom: 1px solid rgba(255,255,255,0.06);
     transition: background-color 0.25s ease;
 }
@@ -545,6 +670,15 @@ img { width: 100%; display: block; }
 .jarra-row .cerveza-name {
     font-style: italic;
     color: #bbb;
+}
+
+/* Precio de lista: nunca se parte en dos líneas */
+.cerveza-price { flex-shrink: 0; white-space: nowrap; }
+
+@media (min-width: 769px) {
+    .cerveza-header { padding: 22px 24px; gap: 14px; }
+    .cerveza-row    { padding: 14px 24px; }
+    .mix-row        { padding: 16px 24px; }
 }
 
 
@@ -1004,25 +1138,16 @@ footer { background-color: #111; padding: 40px 0; text-align: center; border-top
 
 @media (max-width: 768px) {
 
-    /* --- Navegación: siempre visible, en fila, debajo del logo --- */
-    .nav-container { justify-content: center; }
-    .nav-links {
-        width: 100%;
-        justify-content: center;
-        gap: 10px 18px;
-    }
-    .nav-links a { font-size: 0.8rem; }
-
     /* --- Hero (Inicio) --- */
     .hero-content h1 { font-size: 2rem; }
 
     /* --- Headers internos (Menú, Contacto, etc.) ---
-       Usa el margin-top: 130px del desktop (no se reduce en móvil)
-       height: auto + min-height para que el contenido no se comprima
-       padding-top: 20px da espacio extra para que el h1 no quede pegado a la navbar */
-    .page-header     { height: auto; min-height: 25vh; padding-top: 20px; margin-top: 160px; }
-    .section-padding { padding: 40px 0; }
-    .header-content h1 { font-size: 2rem; }
+       margin-top sigue siendo var(--header-offset) (definido arriba).
+       La altura la define el contenido: sin min-height ni vh. */
+    .page-header       { height: auto; padding: 28px 0; }
+    .section-padding   { padding: 40px 0; }
+    .header-content h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 6px; }
+    .header-content p  { line-height: 1.45; }
 
     /* --- Layouts --- */
     .grid-2        { grid-template-columns: 1fr; }
@@ -1115,6 +1240,14 @@ footer { background-color: #111; padding: 40px 0; text-align: center; border-top
 
 .reviews-cta i { font-size: 1.1rem; }
 
+/* Se oculta al hacer scroll hacia abajo (main.js) para no tapar contenido;
+   reaparece al subir o al llegar al final de la página. */
+.reviews-cta.is-hidden {
+    transform: translateY(calc(100% + 24px));
+    opacity: 0;
+    pointer-events: none;
+}
+
 @media (max-width: 600px) {
     .reviews-cta {
         left: 12px;
@@ -1122,4 +1255,7 @@ footer { background-color: #111; padding: 40px 0; text-align: center; border-top
         padding: 11px 14px;
         font-size: 0.75rem;
     }
+
+    /* Espacio para que el CTA flotante no tape el texto del footer */
+    footer { padding-bottom: 76px; }
 }

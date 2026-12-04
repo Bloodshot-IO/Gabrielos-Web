@@ -17,16 +17,10 @@
 
             <!-- Ingredientes y extras para pizzas artesanales -->
             <style>
-                .salsas-wrap {
-                    background: #111;
-                    border-radius: 10px;
-                    padding: 16px 12px;
-                    font-family: 'Arial Black', Arial, sans-serif;
-                }
-
                 .ingredientes-wrap {
                     background: #000;
-                    padding: 12px;
+                    padding: 0;
+                    margin-bottom: 20px;
                     font-family: 'Arial Black', Arial, sans-serif;
                 }
 
@@ -66,7 +60,7 @@
                     background: #000;
                     padding: 10px 4px;
                     text-align: center;
-                    font-size: 11px;
+                    font-size: 12px;
                     font-weight: 700;
                     color: #fff;
                     display: flex;
@@ -87,13 +81,13 @@
                     justify-content: center;
                     gap: 8px;
                     padding: 10px 8px;
-                    font-size: 11px;
+                    font-size: 12px;
                     color: #fff;
                     line-height: 1.1;
                 }
 
                 .extra-label {
-                    font-size: 10px;
+                    font-size: 12px;
                     color: #999;
                     font-weight: 400;
                     letter-spacing: 0.5px;
@@ -109,12 +103,12 @@
                 .precio {
                     border: 1.5px solid #555;
                     border-radius: 50%;
-                    width: 36px;
-                    height: 36px;
+                    width: 40px;
+                    height: 40px;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    font-size: 11px;
+                    font-size: 12px;
                     font-weight: 700;
                     color: #fff;
                     flex-shrink: 0;
@@ -124,8 +118,10 @@
             <!-- ==================== BANNER PUBLICITARIO ==================== -->
             <style>
                 /* === Banner Publicitario === */
+                /* Póster vertical (3:4): el ancho limita la altura.
+                   240px de ancho = ~320px de alto en móvil; 360px en desktop. */
                 .promo-banner-container {
-                    max-width: 700px;
+                    max-width: 360px;
                     margin: 0 auto 40px auto;
                     perspective: 1000px;
                 }
@@ -278,8 +274,9 @@
                 /* Shimmer sweep effect */
                 .promo-shimmer {
                     position: absolute;
-                    top: 0; left: -100%;
+                    top: 0; left: 0;
                     width: 60%;
+                    transform: translateX(-167%);
                     height: 100%;
                     background: linear-gradient(
                         105deg,
@@ -295,9 +292,9 @@
                 }
 
                 @keyframes shimmerSweep {
-                    0%   { left: -100%; opacity: 0; }
+                    0%   { transform: translateX(-167%); opacity: 0; }
                     10%  { opacity: 1; }
-                    100% { left: 200%; opacity: 0; }
+                    100% { transform: translateX(333%); opacity: 0; }
                 }
 
                 /* Badge "NUEVO" */
@@ -383,8 +380,18 @@
                 }
 
                 /* Responsive */
+                @media (max-width: 768px) {
+                    .promo-banner-container { max-width: 240px; margin: 0 auto 20px auto; }
+                    .promo-top-label { margin-bottom: 8px; }
+                    .promo-separator { display: none; }
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    .promo-banner, .promo-shimmer, .promo-badge { animation: none; }
+                    .promo-shimmer { display: none; }
+                }
+
                 @media (max-width: 600px) {
-                    .promo-banner-container { margin: 0 auto 30px auto; }
                     .promo-caption-title { font-size: 1rem; }
                     .promo-badge { font-size: 0.65rem; padding: 5px 12px; top: 12px; left: 12px; }
                     .promo-banner::before { top: 6px; left: 6px; }
@@ -412,7 +419,7 @@
             </div>
             <!-- ==================== FIN BANNER PUBLICITARIO ==================== -->
 
-            <div class="ingredientes-wrap" style="margin-bottom: 30px;">
+            <div class="ingredientes-wrap">
 
                 <fieldset class="tabla-ingredientes">
                     <legend>INGREDIENTES </legend>
@@ -444,6 +451,7 @@
                             </div>
                             <div class="precio">$35</div>
                         </div>
+                    </div>
                 </fieldset>
             </div>
 
@@ -451,8 +459,8 @@
             <style>
                 .salsas-wrap {
                     background: #000000;
-                    border-radius: 10px;
-                    padding: 16px 12px;
+                    padding: 0;
+                    margin-bottom: 20px;
                     font-family: 'Arial Black', Arial, sans-serif;
                 }
                 .salsas-title {
@@ -484,7 +492,7 @@
                 .salsa-item {
                     padding: 10px 6px;
                     color: #fff;
-                    font-size: 11px;
+                    font-size: 12px;
                     font-weight: 700;
                     text-align: center;
                     letter-spacing: 0.5px;
@@ -501,12 +509,12 @@
                 .salsa-item:nth-last-child(-n+3):nth-child(3n+1),
                 .salsa-item:nth-last-child(-n+2):nth-child(3n+2),
                 .salsa-item:last-child { border-bottom: none; }
-                .salsa-label { font-size: 9px; color: #999; font-weight: 400; letter-spacing: 1px; }
-                .salsa-name { font-size: 12px; font-weight: 900; }
+                .salsa-label { font-size: 12px; color: #999; font-weight: 400; letter-spacing: 1px; }
+                .salsa-name { font-size: 13px; font-weight: 900; }
                 .heat-level { font-size: 12px; line-height: 1; color: var(--accent-color); letter-spacing: 2px; }
             </style>
 
-            <div class="salsas-wrap" style="margin-bottom: 30px;">
+            <div class="salsas-wrap">
                 <p class="salsas-title">SALSAS</p>
                 <div class="salsas-grid">
                     <div class="salsa-item">
@@ -535,7 +543,7 @@
                 </div>
             </div>
 
-            <div class="menu-filters fade-in-up">
+            <div class="menu-filters" role="group" aria-label="Categorías del menú">
                 <button class="filter-btn active" data-filter="Pizzas Artesanales">Pizzas Artesanales</button>
                 <button class="filter-btn" data-filter="Especialidades">Especialidades</button>
                 <button class="filter-btn" data-filter="Pastas">Pastas</button>
@@ -553,8 +561,6 @@
 
             <!-- MENU PRINCIPAL -->
 
-            <div class="menu-grid">
-                
             <div class="menu-grid">
                     <div class="menu-item fade-in-up" data-category="Pizzas Artesanales">
                         <div class="menu-img">
@@ -1578,7 +1584,6 @@
 
                 </div>
 
-            </div>
         </div>
     </section>
 
