@@ -40,17 +40,24 @@
         </div>
     </div>
 
-    <nav class="navbar">
+    <?php
+        // Página actual para marcar el link activo del nav
+        $current_page = basename($_SERVER['SCRIPT_NAME'] ?? '');
+        $nav_active = function ($file) use ($current_page) {
+            return $current_page === $file ? ' class="active" aria-current="page"' : '';
+        };
+    ?>
+    <nav class="navbar" aria-label="Principal">
         <div class="container nav-container">
             <div class="logo">
                 <a href="index.php">GABRIELOS<span>PIZZA</span></a>
             </div>
-            
+
             <ul class="nav-links">
-                <li><a href="index.php">Galería de fotos</a></li>
-                <li><a href="menu.php">Menú</a></li>
-                <li><a href="experiencias.php">Experiencias</a></li>
-                <li><a href="contacto.php">Haz tu evento</a></li>
+                <li><a href="index.php"<?php echo $nav_active('index.php'); ?>>Galería de fotos</a></li>
+                <li><a href="menu.php"<?php echo $nav_active('menu.php'); ?>>Menú</a></li>
+                <li><a href="experiencias.php"<?php echo $nav_active('experiencias.php'); ?>>Experiencias</a></li>
+                <li><a href="contacto.php"<?php echo $nav_active('contacto.php'); ?>>Haz tu evento</a></li>
             </ul>
         </div>
     </nav>
